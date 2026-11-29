@@ -34,4 +34,4 @@ This works best with the community around it.
 - **Found a security problem with this site?** See [security.txt](/.well-known/security.txt) or write to [security@patchdispatch.dev](mailto:security@patchdispatch.dev).
 - **Want to see how it works?** The website and its whole history are public on [GitHub](https://github.com/patchdispatch).
 
-Email subscriptions for a daily digest are coming soon.
+**Get it by email:** a daily, weekly or monthly digest, filtered by severity and system. [Subscribe here](/subscribe/); every email has a one-click unsubscribe.

@@ -11,6 +11,8 @@ enableRobotsTXT = false
   privacy_email = "contact@patchdispatch.dev"
   # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics code on the site at all.
   ga_id = "G-M9KJXRQ509"
+  # Cloudflare Turnstile site key (public by design; the secret key stays on the server)
+  turnstile_sitekey = "REPLACE_WITH_TURNSTILE_SITE_KEY"
 
 [permalinks]
   posts = "/:year/:month/:slug/"

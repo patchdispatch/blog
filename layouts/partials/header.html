@@ -11,7 +11,7 @@
 </svg><span>Patch Dispatch</span></a>
     <nav aria-label="Main">
       <ul>
-        {{ range slice (dict "name" "Dispatches" "url" "/posts/") (dict "name" "About" "url" "/about/") (dict "name" "Corrections" "url" "/corrections/") (dict "name" "RSS" "url" "/index.xml") }}
+        {{ range slice (dict "name" "Dispatches" "url" "/posts/") (dict "name" "About" "url" "/about/") (dict "name" "Corrections" "url" "/corrections/") (dict "name" "Subscribe" "url" "/subscribe/") (dict "name" "RSS" "url" "/index.xml") }}
         <li><a href="{{ .url | relURL }}"{{ if eq .url $cur }} aria-current="page"{{ end }}>{{ .name }}</a></li>
         {{ end }}
       </ul>

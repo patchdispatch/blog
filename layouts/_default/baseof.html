@@ -7,6 +7,7 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
   {{ $img := "images/banner.png" }}{{ if and .IsPage .Params.ecosystem }}{{ $img = printf "images/ecosystems/%s.png" .Params.ecosystem }}{{ end }}
   {{ $desc := .Description | default (cond .IsPage (.Summary | plainify | truncate 160) site.Params.description) }}
   <meta property="og:site_name" content="{{ site.Title }}">

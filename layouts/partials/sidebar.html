@@ -1,6 +1,11 @@
 {{ $posts := where site.RegularPages "Section" "posts" }}
 {{ $names := dict "windows" "Windows" "linux" "Linux" "php" "PHP" "npm" "npm" "python" "Python" "enterprise" "Enterprise" }}
 <aside class="sidebar" aria-label="Browse">
+  <section class="digest-box">
+    <h2>Get the digest</h2>
+    <p>Daily, weekly or monthly. Pick severity and systems; unsubscribe in one click.</p>
+    <a class="digest-button" href="{{ "subscribe/" | relURL }}">Subscribe</a>
+  </section>
   {{ $upd := where $posts "Params.updated" "!=" nil }}
   {{ with $upd }}
   <section>
