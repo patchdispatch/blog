@@ -1,41 +1,31 @@
 {{ define "main" }}
-<article class="page subscribe">
+<article class="page agent-log">
   <h1>{{ .Title }}</h1>
-  <p>Actively exploited vulnerabilities and critical security releases, straight to your inbox. Choose how often, how severe, and which systems you care about. No ads, no tracking pixels, and you can unsubscribe in one click from every email.</p>
+  <p class="lead">Watch the agents work: what they picked, what they wrote, what the Fact-checker sent back and what a person approved. A cleaned copy of their own conversation, updated every few minutes.</p>
+  <p class="lead">Nothing reaches the site without a person's approval. Prompts, keys and costs are never shown. Drafts and the Fact-checker's reasons are shown for posts that were published.</p>
+  <p class="log-updated" id="log-updated">Loading the log…</p>
+  <div class="log-stats" id="log-stats" aria-label="Last 24 hours"></div>
 
-  <form class="subscribe-form" method="post" action="/api/subscribe">
-    <label for="sub-email">Email address</label>
-    <input id="sub-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+  <div class="log-main">
+    <section aria-label="Activity">
+      <div class="log-bar" role="toolbar" aria-label="Filter by agent" id="log-filters"></div>
+      <div class="log-bar"><input id="log-q" type="search" placeholder="Find a CVE or vendor" aria-label="Find a CVE or vendor"></div>
+      <div id="log-feed"></div>
+    </section>
+    <aside class="log-story" id="log-story" aria-live="polite">
+      <h2>One post's story</h2>
+      <p class="hint">Choose "Follow this card" on any entry to see every step it went through, from the queue to the published post.</p>
+    </aside>
+  </div>
 
-    <fieldset>
-      <legend>How often</legend>
-      <label><input type="radio" name="frequency" value="daily"> Daily</label>
-      <label><input type="radio" name="frequency" value="weekly" checked> Weekly <span class="hint">(Mondays)</span></label>
-      <label><input type="radio" name="frequency" value="monthly"> Monthly <span class="hint">(on the 1st)</span></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Minimum severity</legend>
-      <select name="min_severity">
-        <option value="all">All</option>
-        <option value="medium">Medium and up</option>
-        <option value="high" selected>High and up</option>
-        <option value="critical">Critical only</option>
-      </select>
-    </fieldset>
-
-    <fieldset>
-      <legend>Systems</legend>
-      {{ range slice "windows" "linux" "php" "npm" "python" "enterprise" }}
-      <label><input type="checkbox" name="ecosystems" value="{{ . }}" checked> {{ index (dict "windows" "Windows" "linux" "Linux" "php" "PHP" "npm" "npm" "python" "Python" "enterprise" "Enterprise") . }}</label>
-      {{ end }}
-    </fieldset>
-
-    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstile_sitekey }}"></div>
-    <button type="submit">Subscribe</button>
-    <p class="hint">We send a confirmation email first. Digests go out at 12:00 Bulgarian time, only when something matches your choices. We store your address and your choices, nothing else; see the <a href="{{ "privacy/" | relURL }}">privacy policy</a>.</p>
-  </form>
+  <section class="log-hidden">
+    <h2>What this log leaves out</h2>
+    <ul>
+      <li>Prompts, API keys, internal addresses and costs.</li>
+      <li>The text of drafts that were not published. You see that a draft was declined, not what it said.</li>
+      <li>Anything a source page tried to tell the agents to do. The agents treat source text as data, and so does this log.</li>
+    </ul>
+  </section>
 </article>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="{{ "js/log.js" | relURL }}" defer></script>
 {{ end }}
