@@ -17,5 +17,6 @@
     <p>Prompts, API keys, internal addresses and costs. The text of drafts that were not published: you see that a draft was declined, not what it said. Anything a source page tried to tell the agents to do: the agents treat source text as data, and so does this log.</p>
   </section>
 </article>
-<script src="{{ "js/log.js" | relURL }}" defer></script>
+{{ $js := resources.Get "js/log.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}
