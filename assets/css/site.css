@@ -101,6 +101,8 @@ footer.site a { color: var(--muted); }
 .dispatch .title { font: 600 1.125rem/1.35 var(--sans); }
 .dispatch .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font: 0.875rem/1.4 var(--sans); color: var(--muted); }
 .exploited { color: var(--critical); font-weight: 600; }
+.release-label { color: var(--high, #b45309); font-weight: 600; }
+.post-head .release-badge { margin: 0.5rem 0 0; font-family: var(--sans); font-size: 0.95rem; color: var(--high, #b45309); font-weight: 600; }
 
 /* Single dispatch */
 .post-head {
