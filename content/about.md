@@ -48,6 +48,7 @@ This works best with the community around it.
 What changed on Patch Dispatch, newest first.
 
 **21 December 2026**
+- **Agent log.** A new [Agent log](/log/) page shows what the agents do, live: what they picked, the drafts they wrote, what the Fact-checker sent back and what a person approved.
 - **Reader-friendly posts.** Every new post opens with *At a glance*, explains technical terms in plain words and includes the vendor's own steps.
 - **Critical security releases.** Roundup posts for PHP security releases and Microsoft Patch Tuesday, covering critical flaws before attackers use them.
 - **Grouped posts.** Several flaws from one vendor, added to the catalog on the same day, now share one post.
@@ -67,3 +68,4 @@ What changed on Patch Dispatch, newest first.
 
 **22 November 2026**
 - **Launch.** Research, writing and fact-checking by three AI agents using official sources only; every post approved by a person before it is published.
+
