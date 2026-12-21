@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $sev := partial "severity.html" .Params.cvss }}
 <article class="post sev-{{ $sev }}">
+  {{ with .Params.ecosystem }}<img class="post-image" src="{{ printf "images/ecosystems/%s-strip.png" . | relURL }}" width="1200" height="340" alt="" loading="eager">{{ end }}
   <header class="post-head">
     <div class="score-block">
       <span class="score-big">{{ if eq $sev "pending" }}–{{ else }}{{ .Params.cvss }}{{ end }}</span>
@@ -9,20 +10,22 @@
     <div>
       <h1>{{ .Title }}</h1>
       <p class="post-meta">
-        <span>{{ .Params.cve }}</span>
+        <span>{{ if eq .Params.kind "release" }}{{ len .Params.cves }} critical CVEs{{ else if eq .Params.kind "group" }}{{ len .Params.cves }} exploited CVEs{{ else }}{{ .Params.cve }}{{ end }}</span>
         <span>{{ .Params.ecosystem }}</span>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
         {{ with .Params.updated }}<a class="updated-badge" href="#timeline-of-updates">Updated {{ dateFormat "2 Jan 2006" . }}</a>{{ end }}
       </p>
-      {{ if .Params.exploited }}<p class="exploited">Actively exploited: listed in the CISA KEV catalog</p>{{ end }}
+      {{ if eq .Params.kind "release" }}<p class="release-badge">Critical security release{{ if not .Params.exploited }}: no attacks reported when this was written{{ end }}</p>
+      {{ else if .Params.exploited }}<p class="exploited">Actively exploited: listed in the CISA KEV catalog</p>{{ end }}
     </div>
   </header>
 
-  {{ if or .Params.cve_published .Params.kev_added .Params.fix_released .Params.last_checked }}
+  {{ if or .Params.cve_published .Params.kev_added .Params.fix_released .Params.last_checked .Params.release_published }}
   <dl class="timeline">
+    {{ with .Params.release_published }}<div><dt>Release published</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
     {{ with .Params.cve_published }}<div><dt>CVE published</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
     {{ with .Params.kev_added }}<div><dt>Exploitation confirmed (CISA KEV)</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
-    <div><dt>Fix released</dt><dd>{{ with .Params.fix_released }}<time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time>{{ else }}See the vendor advisory{{ end }}</dd></div>
+    {{ if ne .Params.kind "release" }}<div><dt>Fix released</dt><dd>{{ with .Params.fix_released }}<time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time>{{ else }}See the vendor advisory{{ end }}</dd></div>{{ end }}
     {{ with .Params.last_checked }}<div><dt>Last checked</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
   </dl>
   {{ if and .Params.fix_released .Params.kev_added }}

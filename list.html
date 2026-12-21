@@ -1,44 +1,41 @@
 {{ define "main" }}
-<h1 class="page-title">All dispatches</h1>
+<article class="page subscribe">
+  <h1>{{ .Title }}</h1>
+  <p>Actively exploited vulnerabilities and critical security releases, straight to your inbox. Choose how often, how severe, and which systems you care about. No ads, no tracking pixels, and you can unsubscribe in one click from every email.</p>
 
-<form class="finder" role="search" action="{{ "posts/" | relURL }}" method="get">
-  <div class="finder-q">
-    <label for="q">Search</label>
-    <input id="q" name="q" type="search" placeholder="CVE, product or vendor" autocomplete="off">
-  </div>
-  <div>
-    <label for="eco">Ecosystem</label>
-    <select id="eco" name="eco">
-      <option value="">All</option><option value="windows">Windows</option><option value="linux">Linux</option>
-      <option value="php">PHP</option><option value="npm">npm</option><option value="python">Python</option><option value="enterprise">Enterprise</option>
-    </select>
-  </div>
-  <div>
-    <label for="sev">Severity</label>
-    <select id="sev" name="sev">
-      <option value="">Any</option><option value="critical">Critical</option><option value="high">High</option>
-      <option value="medium">Medium</option><option value="low">Low</option><option value="pending">Not scored yet</option>
-    </select>
-  </div>
-  <div>
-    <label for="sort">Sort</label>
-    <select id="sort" name="sort"><option value="new">Newest first</option><option value="cvss">Highest CVSS</option></select>
-  </div>
-</form>
+  <form class="subscribe-form" method="post" action="/api/subscribe">
+    <label for="sub-email">Email address</label>
+    <input id="sub-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
 
-<div class="with-sidebar">
-  <div class="main-col">
-    <p class="count" id="count" aria-live="polite"></p>
-    <ol class="dispatches" id="results">
-      {{ range .Pages.ByDate.Reverse }}{{ partial "dispatch-row.html" . }}{{ end }}
-    </ol>
-    <p class="empty" id="no-results" hidden>No dispatches match. Try fewer words or another filter.</p>
-    <nav class="pager" id="pager" aria-label="Pages" hidden></nav>
-  </div>
-  {{ partial "sidebar.html" . }}
-</div>
+    <fieldset>
+      <legend>How often</legend>
+      <label><input type="radio" name="frequency" value="daily"> Daily</label>
+      <label><input type="radio" name="frequency" value="weekly" checked> Weekly <span class="hint">(Mondays)</span></label>
+      <label><input type="radio" name="frequency" value="monthly"> Monthly <span class="hint">(on the 1st)</span></label>
+    </fieldset>
 
+    <fieldset>
+      <legend>Minimum severity</legend>
+      <select name="min_severity">
+        <option value="all">All</option>
+        <option value="medium">Medium and up</option>
+        <option value="high" selected>High and up</option>
+        <option value="critical">Critical only</option>
+      </select>
+    </fieldset>
 
-{{ $js := resources.Get "js/search.js" | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    <fieldset>
+      <legend>Systems</legend>
+      {{ range slice "windows" "linux" "php" "npm" "python" "enterprise" }}
+      <label><input type="checkbox" name="ecosystems" value="{{ . }}" checked> {{ index (dict "windows" "Windows" "linux" "Linux" "php" "PHP" "npm" "npm" "python" "Python" "enterprise" "Enterprise") . }}</label>
+      {{ end }}
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstile_sitekey }}"></div>
+    <button type="submit">Subscribe</button>
+    <p class="hint">We send a confirmation email first. Digests go out at 12:00 Bulgarian time, only when something matches your choices. We store your address and your choices, nothing else; see the <a href="{{ "privacy/" | relURL }}">privacy policy</a>.</p>
+  </form>
+</article>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {{ end }}
