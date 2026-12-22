@@ -3,7 +3,7 @@ title: "PHP security release of 17 December 2026: 5 critical flaws"
 date: 2026-12-22
 draft: false
 slug: "php-security-release-2026-12-17"
-kind: "release"
+post_type: "release"
 cve: "CVE-2026-151070"
 cves: ["CVE-2026-151070", "CVE-2026-128988", "CVE-2026-151113", "CVE-2026-150630", "CVE-2026-150691"]
 cvss: 9.3
