@@ -36,11 +36,24 @@
       {{ end }}
     </ul>
   </section>
-  {{ with site.Taxonomies.tags }}
+  {{/* Vendors: the first tag of each post is its vendor; counted here, shown with proper names. */}}
+  {{ $alias := dict "php-group" "php" }}
+  {{ $names := dict "php" "PHP" "f5" "F5" "ibm" "IBM" "sap" "SAP" "n-able" "N-able" "typo3" "TYPO3" "openssh" "OpenSSH"
+       "onlyoffice" "ONLYOFFICE" "jetbrains" "JetBrains" "palo-alto-networks" "Palo Alto Networks" "meta-platforms" "Meta"
+       "ping-identity" "Ping Identity" "vmware" "VMware" "linux" "Linux kernel" "qnap" "QNAP" "sonicwall" "SonicWall"
+       "fortinet" "Fortinet" "veeam" "Veeam" "mitel" "Mitel" "microsoft" "Microsoft" "cisco" "Cisco" "acronis" "Acronis" }}
+  {{ $counts := dict }}
+  {{ range $posts }}{{ with .Params.tags }}
+    {{ $v := index . 0 }}{{ $v = index $alias $v | default $v }}
+    {{ $counts = merge $counts (dict $v (add (index $counts $v | default 0) 1)) }}
+  {{ end }}{{ end }}
+  {{ $list := slice }}
+  {{ range $slug, $n := $counts }}{{ if ge $n 2 }}{{ $list = $list | append (dict "slug" $slug "n" $n) }}{{ end }}{{ end }}
+  {{ with $list }}
   <section>
-    <h2>Most covered</h2>
+    <h2>Most covered vendors</h2>
     <ul class="facet">
-      {{ range first 10 .ByCount }}{{ if ge .Count 2 }}<li><a href="{{ .Page.RelPermalink }}">{{ replace .Page.Data.Term "-" " " | title }}</a><span>{{ .Count }}</span></li>{{ end }}{{ end }}
+      {{ range first 8 (sort . "n" "desc") }}<li><a href="{{ printf "tags/%s/" .slug | relURL }}">{{ index $names .slug | default (replace .slug "-" " " | title) }}</a><span>{{ .n }}</span></li>{{ end }}
     </ul>
     <p class="all-tags"><a href="{{ "tags/" | relURL }}">All vendors and products</a></p>
   </section>
