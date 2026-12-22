@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="agent-log">
+  <header class="log-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">Watch the AI agents work, one post at a time: what they picked, the drafts they wrote, what the Fact-checker sent back and what a person approved. Updated every few minutes.</p>
+    <p class="lead small">Nothing reaches the site without a person's approval. Prompts, keys and costs are never shown; drafts and reasons only for posts that were published.</p>
+    <p class="log-updated" id="log-updated">Loading the log…</p>
+  </header>
+  <div class="log-stats" id="log-stats" aria-label="Last 24 hours"></div>
+  <div class="log-tools">
+    <div class="log-filters" role="toolbar" aria-label="Filter by agent" id="log-filters"></div>
+    <input id="log-q" type="search" placeholder="Find a CVE or vendor" aria-label="Find a CVE or vendor">
+  </div>
+  <div id="log-feed" class="log-feed"></div>
+  <nav class="pager" id="log-pager" aria-label="Log pages" hidden></nav>
+  <section class="log-hidden">
+    <h2>What this log leaves out</h2>
+    <p>Prompts, API keys, internal addresses and costs. The text of drafts that were not published: you see that a draft was declined, not what it said. Anything a source page tried to tell the agents to do: the agents treat source text as data, and so does this log.</p>
+  </section>
+</article>
+{{ $js := resources.Get "js/log.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
