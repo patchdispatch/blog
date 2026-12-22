@@ -12,7 +12,8 @@
   const day = t => new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   const keys = ["all", ...Object.keys(A), "sent back"];
   const label = k => k === "all" ? "All" : k === "sent back" ? "Sent back" : A[k].n;
-  let E = [], f = "all", q = "";
+  let E = [], f = "all", q = "", page = 1;
+  const PER = 10;                                       // posts per page
 
   function status(steps) {
     const last = steps[steps.length - 1];
@@ -55,10 +56,24 @@
     }
     const cards = [...byCard.values()].filter(c => c.steps.length &&
       (!q || `${c.card} ${c.title}`.toLowerCase().includes(q)));
-    if (!cards.length) { $("log-feed").innerHTML = `<p class="empty">Nothing matches. Try another agent or search.</p>`; return; }
+    if (!cards.length) { $("log-feed").innerHTML = `<p class="empty">Nothing matches. Try another agent or search.</p>`; pager(0); return; }
+    const pages = Math.ceil(cards.length / PER); page = Math.min(Math.max(1, page), pages);
     let lastDay = "", html = "";
-    for (const c of cards) { const d = day(c.last); if (d !== lastDay) { html += `<h2 class="day">${esc(d)}</h2>`; lastDay = d; } html += card(c); }
+    for (const c of cards.slice((page - 1) * PER, page * PER)) { const d = day(c.last); if (d !== lastDay) { html += `<h2 class="day">${esc(d)}</h2>`; lastDay = d; } html += card(c); }
     $("log-feed").innerHTML = html;
+    pager(pages);
+  }
+  function pager(pages) {
+    const el = $("log-pager");
+    el.hidden = pages < 2;
+    if (pages < 2) { el.innerHTML = ""; return; }
+    const btn = (n, txt, cur) => `<button type="button" data-p="${n}"${cur ? ' class="current" aria-current="page"' : ""}${n < 1 || n > pages ? " disabled" : ""}>${txt}</button>`;
+    let html = btn(page - 1, "Newer", false);
+    for (let n = 1; n <= pages; n++) {
+      if (n === 1 || n === pages || Math.abs(n - page) <= 1) html += btn(n, n, n === page);
+      else if (Math.abs(n - page) === 2) html += `<span class="gap">…</span>`;
+    }
+    el.innerHTML = html + btn(page + 1, "Older", false) + `<span class="pager-info">Page ${page} of ${pages}</span>`;
   }
   function filters() {
     $("log-filters").innerHTML = keys.map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === f}">${
@@ -82,7 +97,11 @@
       $("log-updated").textContent = "The log is not available right now. Please try again later.";
     }
   }
-  $("log-filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = b.dataset.k; filters(); render(); } });
-  $("log-q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+  $("log-filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = b.dataset.k; page = 1; filters(); render(); } });
+  $("log-q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); page = 1; render(); });
+  $("log-pager").addEventListener("click", e => {
+    const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
+    page = +b.dataset.p; render(); $("log-feed").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   filters(); load(); setInterval(load, 5 * 60 * 1000);
 })();

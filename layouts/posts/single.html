@@ -10,12 +10,12 @@
     <div>
       <h1>{{ .Title }}</h1>
       <p class="post-meta">
-        <span>{{ if eq .Params.kind "release" }}{{ len .Params.cves }} critical CVEs{{ else }}{{ .Params.cve }}{{ end }}</span>
+        <span>{{ if eq .Params.post_type "release" }}{{ len .Params.cves }} critical CVEs{{ else if eq .Params.post_type "group" }}{{ len .Params.cves }} exploited CVEs{{ else }}{{ .Params.cve }}{{ end }}</span>
         <span>{{ .Params.ecosystem }}</span>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
         {{ with .Params.updated }}<a class="updated-badge" href="#timeline-of-updates">Updated {{ dateFormat "2 Jan 2006" . }}</a>{{ end }}
       </p>
-      {{ if eq .Params.kind "release" }}<p class="release-badge">Critical security release{{ if not .Params.exploited }}: no attacks reported when this was written{{ end }}</p>
+      {{ if eq .Params.post_type "release" }}<p class="release-badge">Critical security release{{ if not .Params.exploited }}: no attacks reported when this was written{{ end }}</p>
       {{ else if .Params.exploited }}<p class="exploited">Actively exploited: listed in the CISA KEV catalog</p>{{ end }}
     </div>
   </header>
@@ -25,7 +25,7 @@
     {{ with .Params.release_published }}<div><dt>Release published</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
     {{ with .Params.cve_published }}<div><dt>CVE published</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
     {{ with .Params.kev_added }}<div><dt>Exploitation confirmed (CISA KEV)</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
-    {{ if ne .Params.kind "release" }}<div><dt>Fix released</dt><dd>{{ with .Params.fix_released }}<time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time>{{ else }}See the vendor advisory{{ end }}</dd></div>{{ end }}
+    {{ if ne .Params.post_type "release" }}<div><dt>Fix released</dt><dd>{{ with .Params.fix_released }}<time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time>{{ else }}See the vendor advisory{{ end }}</dd></div>{{ end }}
     {{ with .Params.last_checked }}<div><dt>Last checked</dt><dd><time datetime="{{ . }}">{{ dateFormat "2 Jan 2006" . }}</time></dd></div>{{ end }}
   </dl>
   {{ if and .Params.fix_released .Params.kev_added }}

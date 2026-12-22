@@ -6,7 +6,7 @@
     <span class="meta">
       <span>{{ .Params.ecosystem }}</span>
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-      {{ if eq .Params.kind "release" }}<span class="release-label">Security release</span>{{ end }}
+      {{ if eq .Params.post_type "release" }}<span class="release-label">Security release</span>{{ end }}
       {{ if .Params.exploited }}<span class="exploited">Exploited in the wild</span>{{ end }}
       {{ with .Params.updated }}<span class="updated-label">Updated {{ dateFormat "2 Jan" . }}</span>{{ end }}
     </span>

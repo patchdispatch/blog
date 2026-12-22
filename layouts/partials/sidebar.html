@@ -38,11 +38,11 @@
   </section>
   {{ with site.Taxonomies.tags }}
   <section>
-    <h2>Keywords</h2>
-    <ul class="chips">
-      {{ range first 40 .ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }} <span>{{ .Count }}</span></a></li>{{ end }}
+    <h2>Most covered</h2>
+    <ul class="facet">
+      {{ range first 10 .ByCount }}{{ if ge .Count 2 }}<li><a href="{{ .Page.RelPermalink }}">{{ replace .Page.Data.Term "-" " " | title }}</a><span>{{ .Count }}</span></li>{{ end }}{{ end }}
     </ul>
-    <p class="all-tags"><a href="{{ "tags/" | relURL }}">All keywords</a></p>
+    <p class="all-tags"><a href="{{ "tags/" | relURL }}">All vendors and products</a></p>
   </section>
   {{ end }}
 </aside>
